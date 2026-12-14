@@ -1,0 +1,10 @@
+{
+  "name": "animal-io",
+  "version": "1.0.0",
+  "description": "動物進化 .io — 多人連線 + 機器人的網頁 .io 遊戲",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

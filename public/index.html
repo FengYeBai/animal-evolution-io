@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>動物進化 .io</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="feed"></div>
+    <div id="lb">
+      <div class="lb-title">排行榜</div>
+      <ol id="lb-list"></ol>
+      <div id="lb-count"></div>
+    </div>
+    <div id="bottom">
+      <div id="tier-label"></div>
+      <div class="bar"><div id="xp-fill"></div><span id="xp-text"></span></div>
+      <div id="dash"><div id="dash-fill"></div><span>衝刺</span></div>
+    </div>
+    <canvas id="minimap" width="160" height="160"></canvas>
+    <div id="notice"></div>
+    <button id="dash-btn" type="button">衝刺</button>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1>🐾 動物進化 <span>.io</span></h1>
+      <p class="sub">吃東西、進化，然後爬到食物鏈頂端！</p>
+      <input id="name" maxlength="16" placeholder="輸入你的名字" autocomplete="off">
+      <div class="buttons">
+        <button id="btn-online" type="button" class="primary">🌐 多人連線</button>
+        <button id="btn-solo" type="button">🤖 單人 vs 機器人</button>
+      </div>
+      <label class="bots">單人模式機器人數量
+        <select id="bot-count">
+          <option value="5">5（輕鬆）</option>
+          <option value="12" selected>12（標準）</option>
+          <option value="25">25（混戰）</option>
+        </select>
+      </label>
+      <div id="menu-msg"></div>
+      <div class="help">
+        <div><b>移動</b>：滑鼠方向（手機：拖曳左半邊）</div>
+        <div><b>衝刺</b>：左鍵 / 空白鍵（手機：衝刺按鈕）</div>
+        <div><b>規則</b>：外框 <span class="g">綠色</span> 的可以吃，<span class="r">紅色</span> 的會吃你</div>
+        <div><b>草叢</b>：🦊 狐狸以下躲進去就安全，大型動物在草叢裡會變慢</div>
+        <div class="tiers" id="tier-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="death" class="overlay hidden">
+    <div class="panel">
+      <h2 id="death-title"></h2>
+      <div id="death-stats"></div>
+      <div class="buttons">
+        <button id="btn-again" type="button" class="primary">再玩一次</button>
+        <button id="btn-menu" type="button">回主選單</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
