@@ -1,54 +1,53 @@
-# 儲存點（2026-12-14）— 第二版大改版進行中
+# 儲存點（2026-12-15）— 第二版可以玩了
 
 > 下次繼續時，把這份檔案給 AI 看，並說「從 CHECKPOINT.md 繼續製作」。
 
 ## 目前狀態
-- **第一版（可以玩）**：`server.js` + `public/game.js` + `public/client.js` + `public/index.html` + `public/style.css`
-  還是舊的 9 種 emoji 動物版本，執行 `node server.js` 就能玩。
-- **第二版（製作中，尚未接上畫面）**：
-  - ✅ `public/shared/data.js`：地圖設定、mope.io 全部 17 階 93 種動物＋26 種稀有動物、每隻的能力參數、30 種食物、NPC、生成規則
-  - ✅ `public/shared/world.js`：全新遊戲邏輯，已用 Node 測試 20 隻機器人跑 2 分鐘無錯誤
-  - ❌ `public/client/art.js`：動物/食物手繪圖（不用 emoji）— **尚未製作**（負責的子代理遇到 API 額度上限而中斷）
-  - ❌ `public/client/main.js`、新的 `index.html` / `style.css`：畫面、操作、進化選擇介面 — **尚未製作**
-  - ❌ `server.js` 改成載入 `public/shared/world.js`（目前還載入舊的 `public/game.js`）
+- ✅ 第二版已接上畫面，`node server.js` 或直接開 `public/index.html`（單人）即可玩；第一版檔案（game.js / client.js）已刪除
+- ✅ `public/shared/data.js`：依使用者規格重寫
+  - 真實 XP 門檻（T2 100 … T15 1M、T16 5M、T17 10M），`XP_RATE` 可調倍率
+  - 1～17 階全部動物（含主動技能 `ab` 與被動說明 `ps`）、商店動物大腳怪/雪人
+  - 稀有變種與機率：白鴿 1/20、臭屁豬 1/250、花紋驢 1/75、斯皮克斯 1/100、黑豹 1/100、巴基斯坦大嘴鳥 1/3000、傑克森變色龍 1/1000、黃金獅幼崽 1/3000、巴基斯坦禿鷲 1/3000、巴基斯坦金剛鸚鵡 1/3000（11 階額外選項）、黑犀牛 1/500、白犀牛 1/1000、白長頸鹿 1/500、金色老鷹 1/1000、Shahbaz 1/4000、水雪怪 1/1000、龍王 1/1000
+  - `SUBZONES`：20 種小地區旗標（含恢復石）；食物 XP 梯度；AI 生物；造型
+- ✅ `public/shared/world.js`：子地區效果（泥坑、流沙吸力、河流推力、冰面慣性、毒湖、山/岩石阻擋、爬樹躲藏、灌木叢、漩渦藏身）、恢復石、四種資源條＋氧氣、潛水（D 鍵）、狀態（暈眩/冰凍/燃燒/中毒/流血/顫抖/混亂/禁療/定身/減速/蘆薈護盾）、偽裝（動物/食物/洞/樹/雪球）、隱匿、咬尾 2～5%、跌破門檻降級、1v1 競技場、黑龍→龍王擊殺進度、AI 生物行為、火山噴發西瓜
+  - 修正舊 bug：約 11 階以上的大型動物原本咬不到任何東西（嘴巴判定距離）
+- ✅ `public/client/art.js` + `main.js` + 新 `index.html` / `style.css`
+- ✅ `public/img/`：從 wiki 下載 97 張動物圖 + 食物 + AI 生物圖；稀有變種沒有獨立圖時用基礎圖加色調濾鏡
 
-## 第二版已完成的機制（world.js）
-- 地圖：中間火山（會隨機噴發，噴發前 3 秒預警）、左右海洋、上方雪地、下方沙漠、中間陸地
-- 陸地泥巴區（生紅蘿蔔、蜂巢）、沙漠岩漿坑（生西瓜）、雪地小火山（會小噴發）、陸地/雪地/沙漠的小水坑、躲藏洞
-- 黑龍可躲進火山口（隱身＋無敵＋無視噴發）
-- 每次進化跳出所有下一階動物供選擇（選別區的動物會被傳送過去），有機率出現稀有動物；25 秒未選自動選
-- 咬一口扣血（不再一碰就死）；比你高階（紅色）的只能咬屁股，可獲得經驗值
-- 岩漿/火焰持續燒傷；被燒死掉落大肉塊＋小肉塊＋骨頭（只有鬣狗、禿鷹、鱷魚、科摩多、暴龍、怪獸、黑龍能吃骨頭）
-- 水分條（火系動物為岩漿條），0 時扣血；水坑/海洋補水，火山/岩漿補岩漿
-- 左鍵/空白鍵：短衝刺，冷卻 0.5 秒
-- S 鍵：噴水（火系動物噴火），消耗水分/岩漿條；水會讓蘑菇、西瓜、甜瓜分裂
-- W 鍵：每隻動物的 mope.io 專屬技能（衝刺、挖洞、飛行、鑽地、縮殼、臭氣、暈眩、火球、漩渦、抓取、跳躍、召喚鴕鳥寶寶等）
-- 進化後 1 秒無敵、出生 3 秒無敵
-- 食物特效：辣椒加速、蘆薈持續回血、仙人掌咬了扣一點血、寶石可重複咬（會用完）、蜂巢咬了跑出 1~2 隻蜜蜂叮人
-- NPC：海蛞蝓（海洋緩慢移動，可吃）、蜜蜂、鴕鳥寶寶
-- 機器人：會四處遊蕩找食物、口渴會去喝水、偶爾狩獵但幾秒後就放棄，不會死追
+## 2026-12-15 追加
+- ✅ 岩漿圖修正：wiki 的 Lava 圖其實是方形紋理，改成流動的岩漿紋理；熔岩塊改成圓形岩漿球
+- ✅ 新小地區 `lavaPool`（16 個）覆蓋火山地區，岩漿池與火山口隨時噴出小火球 `lavaBall`（落地燙傷 5 點＋燃燒）
+  - 免疫旗標 `lavaBallImmune`：飛龍、熔岩巨獸、黑龍（龍王繼承）
+- ✅ 作弊模式：主選單勾選，↑/↓ 選擇上/下一階所有動物（含稀有、商店），Esc 取消；伺服器可用 `CHEAT=0` 關閉
+- ✅ 死因顯示：岩漿/能量耗盡不再顯示「渴死」
 
-## 接下來要做（照順序）
-1. `public/client/art.js`：定義 `window.IOArt`
-   - `drawAnimal(ctx, a, r, o)`：依 `a.look`（ears/face/tail/pat/x）畫出朝 +X 的俯視動物
-   - `drawFood(ctx, f, r, seed, time)`、`drawNpc(ctx, kind, r, time)`、`drawProjectile(ctx, kind, r, time)`
-   - `drawZone(ctx, kind, r, time)`、`drawEffect(ctx, fx, r, progress)`、`preview(canvas, a)`
-   - 所有 look 代號可用 node 指令列出（見下方）
-2. `public/client/main.js`：連線（沿用第一版 LocalConn/WSConn 架構，改用 `IOWorld.Host`）、繪製地形/生態區、插值、HUD（血量、水分/岩漿條、經驗條、W/S/衝刺冷卻）、進化選擇卡片（按 1~6 或點擊，送出 `{t:'pick', i}`）、火山預警、小地圖、手機按鈕（W、S、衝刺）
-   - 輸入訊息：`{t:'i', a:角度, m:油門0~1, b:衝刺, w:W是否按住, s:噴水}`
-   - 加入訊息：`{t:'join', name, biome:'land'|'ocean'|'arctic'|'desert'}`
-   - 快照格式見 `world.js` 的 `snapshotFor()`
-3. 新的 `index.html`（載入順序：`shared/data.js` → `shared/world.js` → `client/art.js` → `client/main.js`）、主選單加出生地選擇
-4. `server.js`：`require('./public/shared/world.js')`，預設機器人 20 隻
-5. 瀏覽器實測、調整平衡，最後刪掉舊的 `public/game.js`、`public/client.js`
+## 黑龍/龍王調整
+- ✅ 吃食物/AI 生物補 4 點岩漿條（旗標 `foodLava`，龍王繼承）
+- ✅ 黑龍 W：20M XP 後一次 3 發大火球（`ab.bigFire`），冷卻 3.5 → 2.8 秒
+- ✅ 龍王冷卻：W 火焰噴射 3 → 2.4 秒（稀有加成後約 2.1 秒）、S 巨尾拍擊 4 → 3.2 秒
+- ✅ 黑龍 S：開關置中的「龍王進度」面板（附動物圖），不再常駐左側；伺服器端黑龍 S 不再噴火
+
+## 15 階以上互咬 / 1v1 平衡
+- ✅ 15 階以上（`BIG.tier = 14`）彼此穿透、只能咬屁股（嘴巴要在對方身後），每口固定 16 傷害可咬死，不看階級；帝王蟹也可被咬
+- ✅ 機器人遇到 15 階以上對手會繞到背後咬屁股
+- ✅ 1v1：雙方速度一致（195）、體型/咬合判定一致、每口 14 傷害、不吸 XP、不回血、對戰中不會進化
+- ✅ 每幀打亂處理順序，消除「先處理者必勝」的偏差
+- 測試：17 階 vs 15 階機器人對打各 60 場，勝率約 40～60%（原本 100% 高階勝）
+
+## 已測試
+- Node：25 隻機器人跑 5 分鐘無錯誤；1v1（勝負/平手、降級、傳回原位）、龍王 13 項擊殺進化、咬尾都驗證過
+- 瀏覽器：多人與單人模式、進化卡片、地形繪製、HUD，console 無錯誤
+
+## 可以再做的
+1. 1v1 競技場與邀請面板在瀏覽器實際對戰（邏輯已測，UI 只做了基本檢查）
+2. 平衡調整（技能冷卻/傷害、機器人出生等級分布、金幣獲得量）
+3. 金幣與解鎖目前存在瀏覽器 localStorage（信任客戶端），若要正式上線需改伺服器存檔
 
 ## 常用指令
 ```powershell
 # 暫存的免安裝 Node（重開機後可能被清掉，建議到 https://nodejs.org 安裝）
 $env:Path="C:\Users\user\AppData\Local\Temp\opencode\node-v26.15.0-win-x64;$env:Path"
 node server.js
-# 測試新邏輯
-node -e "const {World,Host}=require('./public/shared/world.js');const w=new World();const h=new Host(w);const c=h.connect(()=>{});h.message(c,{t:'join',name:'t'});for(let i=0;i<3600;i++)h.tick(1/30);console.log('ok')"
-# 列出所有動物外觀代號
-node -e "const D=require('./public/shared/data.js');const s=new Set();for(const a of D.ANIMALS){for(const k of ['ears','face','tail','pat'])if(a.look[k])s.add(k+':'+a.look[k]);for(const x of a.look.x||[])s.add('x:'+x)}console.log([...s].join(' '))"
+$env:XP_RATE="20"; node server.js   # 快速測試
+node tools/fetch-wiki-images.js       # 重新下載 wiki 圖檔
 ```

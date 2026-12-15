@@ -4,10 +4,11 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
-const { World, Host } = require('./public/game.js');
+const { World, Host } = require('./public/shared/world.js');
 
 const PORT = Number(process.env.PORT) || 3000;
-const BOTS = process.env.BOTS != null ? Number(process.env.BOTS) : 12;
+const BOTS = process.env.BOTS != null ? Number(process.env.BOTS) : 20;
+const XP_RATE = Number(process.env.XP_RATE) || 1;
 const PUBLIC = path.join(__dirname, 'public');
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 const MAX_PAYLOAD = 64 * 1024;
@@ -49,8 +50,8 @@ const server = http.createServer((req, res) => {
   });
 });
 
-const world = new World({ bots: BOTS });
-const host = new Host(world);
+const world = new World({ bots: BOTS, xpRate: XP_RATE });
+const host = new Host(world, { allowCheat: process.env.CHEAT !== '0' });
 host.start();
 
 function frame(opcode, payload) {
@@ -163,7 +164,7 @@ server.on('upgrade', (req, socket) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`\n🐾 動物進化 .io 伺服器已啟動（機器人數量：${BOTS}）`);
+  console.log(`\n🐾 動物進化 .io 伺服器已啟動（機器人數量：${BOTS}，經驗倍率：${XP_RATE}×）`);
   console.log(`   本機遊玩：  http://localhost:${PORT}`);
   for (const list of Object.values(os.networkInterfaces())) {
     for (const a of list || []) {
